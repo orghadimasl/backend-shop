@@ -50,7 +50,7 @@ class RajaOngkirController extends Controller
         ]);
     }
 
-    public function cekOngkir(Request $request)
+    public function checkOngkir(Request $request)
     {
         $response = Http::asForm()->withHeaders([
             'Accept'  => 'application/json',
@@ -65,7 +65,7 @@ class RajaOngkirController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'List Ongkir',
-            'Ongkir' => $response->json()['data'] ?? []
+            'data' => $response->json()['data'] ?? []
         ]);
     }
 }

@@ -47,7 +47,7 @@ class AuthController extends Controller
                 'errors' => [
                     'email' => ['email salah'],
                 ]
-            ], 403);
+            ]);
         }
 
         $token = $customer->createToken($customer->name);
@@ -56,7 +56,7 @@ class AuthController extends Controller
             'message' => 'Login berhasil',
             'customer' => $customer,
             'token' => $token->plainTextToken
-        ], 403);
+        ]);
     }
 
     public function logout(Request $request)

@@ -123,7 +123,7 @@ class CategoryController extends Controller
     {
         if (!$category) {
             Alert::error('Delete Failed', 'Data gagal dihapus');
-            return redirect()->route('admin.categoory.index');
+            return redirect()->route('admin.category.index');
         }
         Storage::disk('public')->delete('categories/' . basename($category->image));
         $category->delete();
